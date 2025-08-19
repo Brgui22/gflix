@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFlix - Início</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    <style>
+        :root {
+            --primary-orange: #ff8c00;
+            --secondary-orange: #ffaf52;
+            --dark-bg: #101010;
+            --text-color: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --glass-bg: rgba(25, 25, 25, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --sidebar-width: 260px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            background: linear-gradient(135deg, #1a140f 0%, #101010 100%);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 10% 10%, var(--primary-orange) 0%, rgba(255,140,0,0) 25%);
+            opacity: 0.1; z-index: -1;
+        }
+        
+        /* --- SIDEBAR FIXA --- */
+        .sidebar {
+            position: fixed; top: 0; left: 0; height: 100%;
+            width: var(--sidebar-width);
+            background: var(--glass-bg);
+            border-right: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            display: flex; flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            display: flex; align-items: center;
+            margin-bottom: 2.5rem; min-height: 40px;
+        }
+        .logo-container { display: flex; align-items: center; overflow: hidden; }
+
+        .logo-text {
+            font-size: 2rem; font-weight: 800;
+            background: -webkit-linear-gradient(45deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-left: 1rem; white-space: nowrap;
+        }
+        
+        .nav-menu { list-style: none; }
+        .nav-item { margin-bottom: 0.5rem; }
+        .nav-link {
+            display: flex; align-items: center; padding: 1rem;
+            border-radius: 10px; color: var(--text-muted);
+            text-decoration: none; transition: all 0.3s ease;
+            white-space: nowrap; overflow: hidden;
+        }
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 140, 0, 0.1);
+            color: var(--text-color);
+        }
+        .nav-icon { font-size: 1.3rem; min-width: 40px; text-align: center; }
+        .nav-text { margin-left: 1.5rem; font-weight: 500; }
+
+        .sidebar-footer { margin-top: auto; }
+
+        .user-profile {
+            display: flex; align-items: center; padding: 1rem;
+            border-radius: 10px; background-color: rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .user-profile img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .user-info { margin-left: 1rem; overflow: hidden; white-space: nowrap; }
+        .user-name { font-weight: 600; }
+        .user-level { font-size: 0.8rem; color: var(--text-muted); }
+        
+        /* --- CONTEÚDO PRINCIPAL --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2rem 3rem;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* --- BANNER DE DESTAQUES (SWIPER) --- */
+        .featured-banner {
+            height: 50vh; min-height: 400px;
+            width: 100%; border-radius: 20px;
+            overflow: hidden; margin-bottom: 3rem;
+        }
+        .swiper-slide {
+            position: relative; color: white;
+            display: flex; align-items: flex-end;
+        }
+        .swiper-slide img {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; object-fit: cover;
+            z-index: -1;
+        }
+        .swiper-slide::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 80%;
+            background: linear-gradient(to top, rgba(16,16,16,0.9) 10%, transparent 100%);
+        }
+        .slide-content { padding: 3rem; z-index: 1; max-width: 50%; }
+        .slide-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .slide-desc { font-size: 1rem; color: var(--text-muted); line-height: 1.6; }
+        .swiper-pagination-bullet-active { background-color: var(--primary-orange); }
+
+        /* --- CARROSSÉIS DE CATEGORIA --- */
+        .category-row { margin-bottom: 3rem; }
+        .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem; }
+        .movies-container {
+            display: flex; gap: 1.2rem; overflow-x: auto;
+            padding-bottom: 1rem; scrollbar-width: none;
+        }
+        .movies-container::-webkit-scrollbar { display: none; }
+        
+        .movie-card {
+            flex: 0 0 160px; border-radius: 10px;
+            overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative; /* Adicionado para posicionar o título */
+        }
+        .movie-card:hover { transform: scale(1.08); box-shadow: 0 8px 25px rgba(0,0,0,0.7); }
+        .movie-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        /* Estilo para o título e o degradê */
+        .movie-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0.8rem 0.8rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 20%, transparent 100%);
+        }
+        .movie-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; /* Adiciona "..." se o texto for muito longo */
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 90px;
+            }
+            .logo-text, .nav-text, .user-info {
+                display: none;
+            }
+            .sidebar-header .logo-container {
+                justify-content: center;
+                width: 100%;
+            }
+            .main-content {
+                margin-left: 90px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content { padding: 1.5rem; }
+            .slide-content { max-width: 90%; padding: 2rem; }
+            .slide-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-film" style="font-size: 2rem; color: var(--primary-orange);"></i>
+                    <h1 class="logo-text">GFlix</h1>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link active"><i class="nav-icon fas fa-home"></i><span class="nav-text">Início</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-film"></i><span class="nav-text">Filmes</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-tv"></i><span class="nav-text">Séries</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-star"></i><span class="nav-text">Minha Lista</span></a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+             <div class="user-profile">
+                <img src="https://raw.githubusercontent.com/equipeaura/Aura/refs/heads/main/assets/imgs/equipe/guilherme.jpg" alt="Foto do Usuário">
+                <div class="user-info">
+                    <p class="user-name">Guilherme</p>
+                    <p class="user-level">Plano Premium</p>
+                </div>
+             </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="featured-banner swiper">
+            <div class="swiper-wrapper" id="featured-banner-wrapper">
+                </div>
+            <div class="swiper-pagination"></div>
+        </section>
+
+        <div id="categories-container">
+            </div>
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DADOS DOS FILMES (ARRAYS) ---
+            const featuredMovies = [
+                {
+                    title: 'Coringa: Delírio a Dois',
+                    description: 'Arthur Fleck, agora encarcerado no Asilo Arkham, encontra uma companheira em Harley Quinn, uma colega paciente, e juntos planejam um delírio musical.',
+                    image: 'https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e37195fe-c232-4ba0-bb9e-c4004279b6fa/ed2441addef3d7307fbc15a195865cb98f2433df.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom'
+                },
+                {
+                    title: 'Divertida Mente 2',
+                    description: 'Riley, agora uma adolescente, enfrenta novas emoções. Alegria, Tristeza, Raiva, Medo e Nojinho não sabem como reagir à chegada da Ansiedade.',
+                    image: 'https://s2-gshow.glbimg.com/p0EchCoVeOiYwneAGpb_2jxw02c=/0x0:720x404/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_e84042ef78cb4708aeebdf1c68c6cbd6/internal_photos/bs/2024/Y/Q/t3mVQNQu6qdzvBjCthUg/divertidamente-divertida-mente-ansiedade-alegria-inside-out-filme-pixar.jpg'
+                }
+            ];
+
+            const imagePool = [
+                { title: 'Oppenheimer', img: 'https://ingresso-a.akamaihd.net/prd/img/movie/vitoria/19da6c0c-5916-4c2d-a5ea-a757958a721f.webp' },
+                { title: 'Barbie', img: 'https://vejasp.abril.com.br/wp-content/uploads/2024/05/1566768.webp?quality=70&w=720&crop=1' },
+                { title: 'Elementos', img: 'https://dm0fzqdup5a0q.cloudfront.net/wp-content/uploads/2023/08/28181130/unnamed.png' },
+                { title: 'Wonka', img: 'https://ingresso-a.akamaihd.net/prd/img/movie/pecadores/7f6c9699-002e-43a8-adb3-49d2055014fd.webp' },
+                { title: 'Kung Fu Panda 4', img: 'https://images.filmesnocinema.com.br/covers/medium_jurassic-world-recomeco-2a.jpg' },
+                { title: 'Interestelar', img: 'https://blog.voudemeia.com.br/wp-content/uploads/2025/06/9912c19a-9bbb-4ba0-91c1-e5622b5d1c4d-1.webp' },
+                { title: 'Parasita', img: 'https://ingresso-a.akamaihd.net/prd/img/movie/wicked/7217a2cb-22d2-44ff-a9e2-67f43016ed2b.webp' },
+                { title: 'O Rei Leão', img: 'https://cinema10.com.br/upload/filmes/filmes_11090_15128-medio.jpg' },
+                { title: 'Velozes & Furiosos 10', img: 'https://www.ucicinemas.com.br/Content/Upload/Filmes/Posters/11335/filme_11335.jpg' },
+                { title: 'Gato de Botas 2', img: 'https://exame.com/wp-content/uploads/2017/09/stranger-things-originals-jaws-450x675.jpg?quality=70&strip=info' },
+                { title: 'Oppenheimer', img: 'https://ingresso-a.akamaihd.net/prd/img/movie/vitoria/19da6c0c-5916-4c2d-a5ea-a757958a721f.webp' },
+                { title: 'Homem-Aranha: Através do Aranhaverso', img: 'https://cinemaisarte.com.br/wp-content/uploads/2025/05/Poster-pre-196x336_c.png' },
+                { title: 'A Origem', img: 'https://i0.wp.com/cloud.estacaonerd.com/wp-content/uploads/2019/02/12115715/nos_3.jpg?resize=648%2C960&ssl=1' },
+                { title: 'Your Name.', img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCa6V_O0wPv2-9U35Y1mYoTLLI00WqsUFBLTu51M_AWM3n4PWuX3u4Vg-WghYbkqvvuf4K5lMhGYbh7-_ogOGF2QTMYhxye_AI3bxU-WnrysJHSOeQk-oJeJyb8Idqsux10m1ZHCR0mmZEtVW5xYC7cc7p3wFK82Tjd9I8LqmCtBNUmH2BBOf8W31CTn-V/s800/infstc01.jpg' }
+            ];
+            
+            // --- FUNÇÃO PARA EMBARALHAR E GERAR FILMES ---
+            const shuffleArray = (array) => {
+                const newArray = [...array]; // Cria uma cópia para não modificar o original
+                for (let i = newArray.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [newArray[i], newArray[j]] = [newArray[j], newArray[i]]; // Troca os elementos
+                }
+                return newArray;
+            };
+
+            const generateMoviesArray = (count) => {
+                const shuffledPool = shuffleArray(imagePool);
+                const movies = [];
+                for(let i = 0; i < count; i++) {
+                    movies.push(shuffledPool[i % shuffledPool.length]);
+                }
+                return movies;
+            };
+
+            const categories = [
+                { title: 'Para Curtir em Família', movies: generateMoviesArray(12) },
+                { title: 'Crianças', movies: generateMoviesArray(14) },
+                { title: 'Ação e Aventura', movies: generateMoviesArray(11) },
+                { title: 'Suspense', movies: generateMoviesArray(15) },
+                { title: 'Ficção Científica', movies: generateMoviesArray(12) },
+                { title: 'Comédia', movies: generateMoviesArray(13) },
+            ];
+
+            // --- FUNÇÃO PARA RENDERIZAR O CONTEÚDO ---
+            const featuredWrapper = document.getElementById('featured-banner-wrapper');
+            featuredMovies.forEach(movie => {
+                featuredWrapper.innerHTML += `
+                    <div class="swiper-slide">
+                        <img src="${movie.image}" alt="${movie.title}">
+                        <div class="slide-content">
+                            <h2 class="slide-title">${movie.title}</h2>
+                            <p class="slide-desc">${movie.description}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const categoriesContainer = document.getElementById('categories-container');
+            categories.forEach(category => {
+                let moviesHTML = '';
+                category.movies.forEach(movie => {
+                    moviesHTML += `
+                        <div class="movie-card">
+                            <img src="${movie.img}" alt="${movie.title}">
+                            <div class="movie-info">
+                                <h4 class="movie-title">${movie.title}</h4>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                categoriesContainer.innerHTML += `
+                    <section class="category-row">
+                        <h2 class="section-title">${category.title}</h2>
+                        <div class="movies-container">${moviesHTML}</div>
+                    </section>
+                `;
+            });
+
+            // --- INICIALIZAÇÃO DO SWIPER (CARROSSEL) ---
+            new Swiper('.featured-banner', {
+                loop: true,
+                autoplay: { delay: 5000, disableOnInteraction: false },
+                pagination: { el: '.swiper-pagination', clickable: true },
+            });
+        });
+    </script>
+</body>
+</html>

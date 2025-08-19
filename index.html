@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFlix - Nossos Planos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+            --primary-orange: #ff8c00;
+            --secondary-orange: #ffa500;
+            --dark-bg: #121212;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --success-green: #28a745;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(28, 100%, 50%, 0.3) 0px, transparent 50%),
+                radial-gradient(at 98% 99%, hsla(28, 100%, 53%, 0.4) 0px, transparent 50%);
+            transition: background 0.5s ease;
+        }
+
+        .hidden { display: none !important; }
+        .invisible { visibility: hidden; opacity: 0; }
+
+        .main-container { width: 100%; max-width: 1200px; text-align: center; }
+        .header { margin-bottom: 4rem; }
+        .logo {
+            font-size: 3.5rem; font-weight: 800;
+            background: -webkit-linear-gradient(45deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle { font-size: 1.2rem; font-weight: 400; color: var(--text-muted); }
+
+        .pricing-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; justify-content: center; }
+
+        .plan-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 2.5rem; backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.1s ease, box-shadow 0.3s ease;
+            position: relative; overflow: hidden; will-change: transform;
+        }
+        .plan-header { margin-bottom: 2rem; }
+        .plan-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .plan-price { font-size: 2.8rem; font-weight: 800; }
+        .price-period { font-size: 1rem; font-weight: 500; color: var(--text-muted); margin-left: 0.5rem; }
+        .plan-features { list-style: none; text-align: left; margin-bottom: 2.5rem; }
+        .plan-features li { margin-bottom: 1rem; font-size: 1rem; display: flex; align-items: center; }
+        .plan-features i { font-size: 1.2rem; margin-right: 1rem; color: var(--primary-orange); }
+        .plan-features .inactive { color: var(--text-muted); opacity: 0.6; }
+
+        .plan-button {
+            width: 100%; padding: 1rem; border: none; border-radius: 10px;
+            background: linear-gradient(45deg, var(--primary-orange), var(--secondary-orange));
+            color: var(--text-color); font-family: 'Montserrat', sans-serif; font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .plan-button:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 140, 0, 0.5); }
+        .plan-card.recommended { border: 2px solid var(--primary-orange); transform: scale(1.05); }
+        .recommend-badge {
+            position: absolute; top: 20px; right: -30px; background-color: var(--primary-orange);
+            color: var(--dark-bg); padding: 5px 30px; transform: rotate(45deg); font-size: 0.8rem;
+            font-weight: 700; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* CHECKOUT */
+        .checkout-container {
+            width: 100%; max-width: 600px; background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 3rem; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .checkout-header { text-align: center; margin-bottom: 2.5rem; }
+        .checkout-title { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .selected-plan { font-size: 1.1rem; color: var(--text-muted); }
+        .selected-plan-name { font-weight: 700; color: var(--primary-orange); }
+        .form-group { margin-bottom: 1.5rem; text-align: left; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-muted); }
+        .form-group input {
+            width: 100%; padding: 0.9rem 1rem; border-radius: 10px; border: 1px solid var(--glass-border);
+            background-color: var(--input-bg); color: var(--text-color); font-family: 'Montserrat', sans-serif;
+            font-size: 1rem; transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-group input:focus { outline: none; border-color: var(--primary-orange); box-shadow: 0 0 10px rgba(255, 140, 0, 0.4); }
+        .card-details { display: flex; gap: 1rem; }
+        .card-details .form-group { flex-grow: 1; }
+        .checkout-button {
+            width: 100%; padding: 1rem; margin-top: 1.5rem; border: none; border-radius: 10px;
+            background: linear-gradient(45deg, var(--primary-orange), var(--secondary-orange));
+            color: var(--text-color); font-family: 'Montserrat', sans-serif; font-size: 1.2rem;
+            font-weight: 700; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .checkout-button:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(255, 140, 0, 0.6); }
+        .back-button {
+            display: inline-block; margin-top: 2rem; background: none; border: none; color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif; cursor: pointer; font-size: 0.9rem; transition: color 0.3s ease;
+        }
+        .back-button:hover { color: var(--primary-orange); }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px); display: flex; justify-content: center;
+            align-items: center; z-index: 1000; opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 2.5rem; text-align: center;
+            width: 90%; max-width: 450px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transform: scale(0.9); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-title { font-size: 1.7rem; margin-bottom: 1rem; }
+        .plan-summary {
+            background-color: var(--input-bg); border: 1px solid var(--glass-border);
+            padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+        }
+        .plan-summary-title { font-size: 1.1rem; font-weight: 700; color: var(--primary-orange); }
+        .plan-summary-price { font-size: 1rem; color: var(--text-muted); }
+        
+        .status-container {
+            height: 100px; /* Altura fixa para evitar pulos de layout */
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+        .status-text {
+            font-size: 1.1rem; color: var(--text-muted);
+            margin-top: 1.5rem; height: 20px; /* Altura para evitar pulo */
+            transition: opacity 0.5s ease;
+        }
+        .progress-bar-container {
+            width: 100%; background-color: var(--input-bg); border-radius: 10px;
+            overflow: hidden; margin-top: 1rem; transition: opacity 0.5s ease;
+        }
+        .progress-bar {
+            width: 0%; height: 10px; border-radius: 10px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
+            transition: width 3.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .modal-button {
+            width: 100%; padding: 1rem; margin-top: 1.5rem; border: none; border-radius: 10px;
+            background: var(--success-green);
+            color: var(--text-color); font-family: 'Montserrat', sans-serif; font-size: 1.1rem;
+            font-weight: 700; cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.5s ease;
+        }
+        .modal-button:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(40, 167, 69, 0.6); }
+
+        /* Animação do Check */
+        .checkmark-container {
+            width: 100px; height: 100px;
+            transition: opacity 0.5s ease;
+        }
+        .checkmark-circle {
+            stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 5;
+            stroke-miterlimit: 10; stroke: var(--success-green); fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark {
+            width: 100px; height: 100px; border-radius: 50%; display: block;
+            stroke-width: 5; stroke: #fff; stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px var(--success-green);
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+        .checkmark-check {
+            transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 50px var(--success-green); } }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 992px) { .plan-card.recommended { transform: scale(1); } }
+        @media (max-width: 768px) {
+            body { padding: 1rem; align-items: flex-start; padding-top: 3rem; }
+            .header { margin-bottom: 3rem; } .logo { font-size: 2.8rem; }
+            .subtitle { font-size: 1rem; } .checkout-container { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="plans-section" class="main-container">
+        <header class="header"><h1 class="logo">GFlix</h1><p class="subtitle">Escolha o plano perfeito para você e sua família.</p></header>
+        <section class="pricing-plans">
+            <div class="plan-card basic"><div class="plan-header"><h2 class="plan-title">Basic</h2><p class="plan-price">R$ 25,90<span class="price-period">/mês</span></p></div><ul class="plan-features"><li><i class="fas fa-check-circle"></i> Qualidade de vídeo Boa (720p)</li><li><i class="fas fa-tv"></i> Assista em 1 tela por vez</li><li><i class="fas fa-download"></i> Downloads em 1 aparelho</li><li><i class="fas fa-times-circle inactive"></i> Sem acesso a conteúdo 4K</li><li><i class="fas fa-times-circle inactive"></i> Anúncios durante a programação</li></ul><button class="plan-button" data-plan="Basic" data-price="25.90">Escolher Plano</button></div>
+            <div class="plan-card premium recommended"><span class="recommend-badge">Mais Popular</span><div class="plan-header"><h2 class="plan-title">Premium</h2><p class="plan-price">R$ 39,90<span class="price-period">/mês</span></p></div><ul class="plan-features"><li><i class="fas fa-check-circle"></i> Qualidade de vídeo Ótima (1080p)</li><li><i class="fas fa-tv"></i> Assista em 2 telas simultaneamente</li><li><i class="fas fa-download"></i> Downloads em 2 aparelhos</li><li><i class="fas fa-check-circle"></i> Acesso a conteúdo 4K</li><li><i class="fas fa-check-circle"></i> Sem anúncios</li></ul><button class="plan-button" data-plan="Premium" data-price="39.90">Escolher Plano</button></div>
+            <div class="plan-card gold"><div class="plan-header"><h2 class="plan-title">Gold</h2><p class="plan-price">R$ 55,90<span class="price-period">/mês</span></p></div><ul class="plan-features"><li><i class="fas fa-check-circle"></i> Qualidade de vídeo Excepcional (4K+HDR)</li><li><i class="fas fa-film"></i> Assista em 4 telas simultaneamente</li><li><i class="fas fa-download"></i> Downloads em 6 aparelhos</li><li><i class="fas fa-check-circle"></i> Acesso a todo conteúdo 4K e IMAX</li><li><i class="fas fa-check-circle"></i> Sem anúncios e acesso antecipado</li></ul><button class="plan-button" data-plan="Gold" data-price="55.90">Escolher Plano</button></div>
+        </section>
+    </div>
+
+    <div id="checkout-section" class="checkout-container hidden">
+        <header class="checkout-header"><h2 class="checkout-title">Finalize sua Assinatura</h2><p class="selected-plan">Você está assinando o plano <span id="selected-plan-name" class="selected-plan-name"></span>.</p></header>
+        <form id="payment-form">
+            <div class="form-group"><label for="name">Nome Completo</label><input type="text" id="name" name="name" value="Jesse Pinkman" required></div>
+            <div class="form-group"><label for="card-number">Número do Cartão</label><input type="text" id="card-number" name="card-number" value="4012 3456 7890 1234" required></div>
+            <div class="card-details"><div class="form-group"><label for="expiry-date">Validade</label><input type="text" id="expiry-date" name="expiry-date" value="12/28" required></div><div class="form-group"><label for="cvv">CVV</label><input type="text" id="cvv" name="cvv" value="123" required></div></div>
+            <button type="submit" class="checkout-button">Confirmar Pagamento</button>
+        </form>
+         <button id="back-to-plans" class="back-button"><i class="fas fa-arrow-left"></i> Voltar para os planos</button>
+    </div>
+
+    <div id="confirmation-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modal-title" class="modal-title">Confirmando sua Assinatura</h3>
+            
+            <div id="plan-summary" class="plan-summary hidden">
+                <p class="plan-summary-title">Plano GFlix <span id="summary-plan-name"></span></p>
+                <p class="plan-summary-price">R$ <span id="summary-plan-price"></span> / mês</p>
+            </div>
+            
+            <div class="status-container">
+                <div id="checkmark-container" class="checkmark-container hidden">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+
+                 <div id="loading-container">
+                     <div id="progress-bar-container" class="progress-bar-container invisible">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                    <p id="status-text" class="status-text"></p>
+                </div>
+            </div>
+
+            <button id="modal-action-button" class="modal-button hidden">Começar a Assistir</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- SELETORES ---
+            const plansSection = document.getElementById('plans-section');
+            const checkoutSection = document.getElementById('checkout-section');
+            const planButtons = document.querySelectorAll('.plan-button');
+            const backButton = document.getElementById('back-to-plans');
+            const selectedPlanNameEl = document.getElementById('selected-plan-name');
+            const paymentForm = document.getElementById('payment-form');
+            const cards = document.querySelectorAll('.plan-card');
+            
+            // --- SELETORES DO MODAL ---
+            const modal = document.getElementById('confirmation-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const summaryContainer = document.getElementById('plan-summary');
+            const summaryPlanName = document.getElementById('summary-plan-name');
+            const summaryPlanPrice = document.getElementById('summary-plan-price');
+            const loadingContainer = document.getElementById('loading-container');
+            const checkmarkContainer = document.getElementById('checkmark-container');
+            const progressBarContainer = document.getElementById('progress-bar-container');
+            const progressBar = document.getElementById('progress-bar');
+            const statusText = document.getElementById('status-text');
+            const modalButton = document.getElementById('modal-action-button');
+
+            let currentPlan = {};
+
+            // --- LÓGICA DE NAVEGAÇÃO ---
+            const showCheckout = (planName, planPrice) => {
+                currentPlan = { name: planName, price: planPrice };
+                selectedPlanNameEl.textContent = planName;
+                plansSection.classList.add('hidden');
+                checkoutSection.classList.remove('hidden');
+            };
+            const showPlans = () => {
+                checkoutSection.classList.add('hidden');
+                plansSection.classList.remove('hidden');
+            };
+            planButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const planName = button.getAttribute('data-plan');
+                    const planPrice = button.getAttribute('data-price');
+                    showCheckout(planName, planPrice);
+                });
+            });
+            backButton.addEventListener('click', showPlans);
+            
+            // --- LÓGICA DO PAGAMENTO E MODAL MELHORADO ---
+            paymentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // 1. Reset e exibe o modal
+                modal.classList.add('active');
+                modalTitle.textContent = 'Confirmando sua Assinatura';
+                summaryPlanName.textContent = currentPlan.name;
+                summaryPlanPrice.textContent = currentPlan.price;
+                summaryContainer.classList.remove('hidden');
+                loadingContainer.classList.remove('hidden');
+                checkmarkContainer.classList.add('hidden');
+                modalButton.classList.add('hidden');
+                progressBar.style.width = '0%';
+                progressBarContainer.classList.add('invisible');
+
+                // 2. Inicia a sequência de status fake
+                statusText.textContent = 'Validando Dados...';
+
+                setTimeout(() => {
+                    statusText.textContent = 'Aguardando aprovação...';
+                    progressBarContainer.classList.remove('invisible');
+                    // Força o navegador a renderizar a barra antes de animar
+                    requestAnimationFrame(() => {
+                         setTimeout(() => progressBar.style.width = '100%', 50);
+                    });
+                }, 1500); // Após 1.5s
+
+                setTimeout(() => {
+                     statusText.textContent = 'Está quase lá!';
+                }, 3500); // Após mais 2s
+
+                // 4. Conclusão do processo
+                setTimeout(() => {
+                    // Salva no LocalStorage
+                    const subscriptionData = {
+                        planName: currentPlan.name, price: currentPlan.price,
+                        subscriptionDate: new Date().toISOString()
+                    };
+                    localStorage.setItem('gflixSubscription', JSON.stringify(subscriptionData));
+                    console.log('Assinatura salva no LocalStorage:', subscriptionData);
+
+                    // Atualiza a UI para o estado de sucesso
+                    loadingContainer.classList.add('hidden');
+                    checkmarkContainer.classList.remove('hidden');
+                    modalTitle.textContent = 'Pagamento Aprovado!';
+                    summaryContainer.classList.add('hidden'); // Opcional: esconde o sumário
+                    modalButton.classList.remove('hidden');
+
+                }, 5500); // Duração total + delay final
+            });
+
+            // Evento para o botão final do modal
+// CÓDIGO NOVO
+modalButton.addEventListener('click', () => {
+    // A ação agora é redirecionar para a página inicial
+    window.location.href = 'home.html';
+});
+
+            // --- EFEITO TILT ---
+            const vanillaTiltEffect = (element) => {
+                let rect = element.getBoundingClientRect();
+                element.addEventListener('mousemove', (e) => {
+                    if (plansSection.classList.contains('hidden')) return;
+                    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+                    const middleX = rect.width / 2; const middleY = rect.height / 2;
+                    const offsetX = ((x - middleX) / middleX) * 8; const offsetY = ((y - middleY) / middleY) * 8;
+                    element.style.transition = 'transform 0.1s ease-out';
+                    element.style.transform = `perspective(1000px) rotateY(${offsetX}deg) rotateX(${-offsetY}deg) scale(1.05)`;
+                    if(element.classList.contains('recommended')) {
+                        element.style.transform = `perspective(1000px) rotateY(${offsetX}deg) rotateX(${-offsetY}deg) scale(1.1)`;
+                    }
+                });
+                element.addEventListener('mouseleave', () => {
+                    element.style.transition = 'transform 0.5s ease-in-out';
+                    element.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)';
+                    if(element.classList.contains('recommended')) {
+                        element.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05)';
+                    }
+                });
+                window.addEventListener('resize', () => { rect = element.getBoundingClientRect(); });
+            }
+            cards.forEach(card => vanillaTiltEffect(card));
+        });
+    </script>
+</body>
+</html>

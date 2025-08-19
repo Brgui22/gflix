@@ -1,0 +1,200 @@
+:root {
+    --primary-orange: #ff8c00;
+    --secondary-orange: #ffa500;
+    --dark-bg: #121212;
+    --text-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background-image:
+        radial-gradient(at 0% 0%, hsla(28, 100%, 50%, 0.3) 0px, transparent 50%),
+        radial-gradient(at 98% 99%, hsla(28, 100%, 53%, 0.4) 0px, transparent 50%);
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+.header {
+    margin-bottom: 4rem;
+}
+
+.logo {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: -webkit-linear-gradient(45deg, var(--primary-orange), var(--secondary-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.pricing-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    justify-content: center;
+}
+
+.plan-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Efeito de brilho no hover */
+.plan-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.plan-card:hover::before {
+    left: 150%;
+}
+
+.plan-header {
+    margin-bottom: 2rem;
+}
+
+.plan-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.plan-price {
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.price-period {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+}
+
+.plan-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2.5rem;
+}
+
+.plan-features li {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.plan-features i {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    color: var(--primary-orange);
+}
+
+.plan-features .inactive {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.plan-button {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, var(--primary-orange), var(--secondary-orange));
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+}
+
+/* Estilo do plano recomendado */
+.plan-card.recommended {
+    transform: scale(1.05);
+    border: 2px solid var(--primary-orange);
+}
+
+.recommend-badge {
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background-color: var(--primary-orange);
+    color: var(--dark-bg);
+    padding: 5px 30px;
+    transform: rotate(45deg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .plan-card.recommended {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    .header {
+        margin-bottom: 3rem;
+    }
+    .logo {
+        font-size: 2.8rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+}
